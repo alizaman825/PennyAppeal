@@ -1,19 +1,39 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
 
 interface CalculatorButtonProps {
     title: string;
-    iconName: any;
+    iconName: string;
 }
 
-export const CalculatorButton = ({title, iconName} : CalculatorButtonProps) => (
-    <View style={styles.calculatorButton}>
-        <View style={styles.calculatorIcon}>
-            <Ionicons name={iconName} size={32} color="#4A7C59"/>
+export const CalculatorButton = ({title, iconName} : CalculatorButtonProps) => {
+    const getIconSource = (iconName: string) => {
+        switch (iconName) {
+            case 'cube':
+                return require('@/assets/images/zakat.png');
+            case 'heart':
+                return require('@/assets/images/fidya.png');
+            case 'paw':
+                return require('@/assets/images/aqiqa.png');
+            case 'gift':
+                return require('@/assets/images/kafarrah.png');
+            default:
+                return require('@/assets/images/zakat.png');
+        }
+    };
+
+    return (
+        <View style={styles.calculatorButton}>
+            <View style={styles.calculatorIcon}>
+                <Image 
+                    source={getIconSource(iconName)} 
+                    style={styles.icon}
+                    resizeMode="contain"
+                />
+            </View>
+            <Text style={styles.calculatorText}>{title}</Text>
         </View>
-        <Text style={styles.calculatorText}>{title}</Text>
-    </View>
-);
+    );
+};
 
 const width = Dimensions.get('window').width;
 const styles = StyleSheet.create({
@@ -24,17 +44,23 @@ const styles = StyleSheet.create({
         width: width * 0.28,
         borderRadius: 11,
         backgroundColor: '#FFFFFF',
-        shadowColor: '#000',
+        shadowColor: "#8f8f8f",
         shadowOffset: {
-            width: 0,
-            height: 2
+          width: 0,
+          height: 5,
         },
-        shadowOpacity: 0.1,
-        shadowRadius: 8,
-        elevation: 5
+        shadowOpacity:  0.20,
+        shadowRadius: 5.62,
+        elevation: 7,
+        borderWidth: 0,
+        overflow: 'hidden'
     },
     calculatorIcon: {
         marginBottom: 10
+    },
+    icon: {
+        width: 52.57,
+        height: 48
     },
     calculatorText: {
         fontSize: 16,

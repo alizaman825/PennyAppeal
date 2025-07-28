@@ -1,40 +1,60 @@
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
 
 interface FeatureCardProps {
     title: string;
     description: string;
-    iconName: any;
+    iconName: string;
     color?: string;
     lastDonation?: string;
 }
 
-export const FeatureCard = ({title, description, iconName, color = "#FF6B35", lastDonation} : FeatureCardProps) => (
-    <View style={styles.featureCard}>
-        <LinearGradient
-            colors={['#FFFFFF', 'rgba(255, 255, 255, 0.50)']}
-            start={{ x: 0.5, y: 0 }}
-            end={{ x: 0.5, y: 1 }}
-            style={styles.gradientBackground}
-        >
-            <View style={styles.featureCardContent}>
-                <View style={styles.featureCardText}>
-                    <Text style={styles.featureCardTitle}>{title}</Text>
-                    <Text style={styles.featureCardDescription}>{description}</Text>
-                    <Text style={styles.featureCardDescriptionLastDonation}>{lastDonation}</Text>
+export const FeatureCard = ({title, description, iconName, color = "#FF6B35", lastDonation} : FeatureCardProps) => {
+    const getIconSource = (iconName: string) => {
+        switch (iconName) {
+            case 'card':
+                return require('@/assets/images/cardIcon.png');
+            case 'pie-chart':
+                return require('@/assets/images/pieIcon.png');
+            case 'refresh':
+                return require('@/assets/images/refresh.png');
+            case 'flash':
+                return require('@/assets/images/boltIcon.png');
+            default:
+                return require('@/assets/images/cardIcon.png');
+        }
+    };
+
+    return (
+        <View style={styles.featureCard}>
+            <LinearGradient
+                colors={['#FFFFFF', 'rgba(255, 255, 255, 0.50)']}
+                start={{ x: 0.5, y: 0 }}
+                end={{ x: 0.5, y: 1 }}
+                style={styles.gradientBackground}
+            >
+                <View style={styles.featureCardContent}>
+                    <View style={styles.featureCardText}>
+                        <Text style={styles.featureCardTitle}>{title}</Text>
+                        <Text style={styles.featureCardDescription}>{description}</Text>
+                        <Text style={styles.featureCardDescriptionLastDonation}>{lastDonation}</Text>
+                    </View>
+                    <Image 
+                        source={getIconSource(iconName)} 
+                        style={styles.icon}
+                        resizeMode="contain"
+                    />
                 </View>
-                <Ionicons name={iconName} size={24} color={color}/>
-            </View>
-        </LinearGradient>
-    </View>
-);
+            </LinearGradient>
+        </View>
+    );
+};
 
 const { width } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
     featureCard: {
-        width: width * 0.43,
+        width: width * 0.44,
         borderRadius: 16,
         shadowColor: '#000',
         shadowOffset: {
@@ -78,5 +98,9 @@ const styles = StyleSheet.create({
         color: 'rgba(0, 0, 0, 0.5)',
         lineHeight: 18,
         fontFamily: 'ProximaNova-Regular'
+    },
+    icon: {
+        width: 28,
+        height: 25
     }
 }); 

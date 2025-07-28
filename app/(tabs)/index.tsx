@@ -4,9 +4,9 @@ import { DonationGoal } from '@/components/DonationGoal';
 import { FAQSection } from '@/components/FAQSection';
 import { FeatureCard } from '@/components/FeatureCard';
 import { Greeting } from '@/components/Greeting';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
     Dimensions,
-    ImageBackground,
     ScrollView,
     StyleSheet,
     Text,
@@ -17,59 +17,66 @@ const {width, height} = Dimensions.get('window');
 
 export default function HomeScreen() {
     return (
-        <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
-            {/* Background Section with ImageBackground */}
-            <ImageBackground 
-                source={require('@/assets/images/background.png')} 
-                style={styles.backgroundSection}
-                resizeMode="cover"
-            >
-                
-                <View style={styles.overlayContent}>
-                    <Greeting />
-                    <DonationGoal />
-                    
-                    <View style={styles.featureCardsGrid}>
-                        <FeatureCard 
-                            title="Round up" 
-                            description="$25 Round Up"
-                            lastDonation="Last month"
-                            iconName="card"
-                        />
-                        <FeatureCard 
-                            title="Quick Donate" 
-                            description="5 Days Since"
-                            lastDonation="Last donation"
-                            iconName="flash"
-                        />
-                        <FeatureCard 
-                            title="Akhirah Portfolio" 
-                            description="5 Campaigns" 
-                            lastDonation="Supported"
-                            iconName="pie-chart"
-                        />
-                        <FeatureCard 
-                            title="Auto Donate" 
-                            description="Next donation:" 
-                            lastDonation="Palestine Relief"
-                            iconName="refresh"
-                        />
+            <LinearGradient
+                    colors={['#D65A00', '#EF7D00', '#FF9A3C', '#FFFFFF']}
+                    locations={[0, 0.25, 0.5, 0.75]}
+                    style={styles.container}
+                >
+                {/* <Image 
+                        source={require('@/assets/images/logo.png')} 
+                        style={styles.logo}
+                        resizeMode="contain"
+                        /> */}
+            <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+                {/* Background Section */}
+                <View style={styles.backgroundSection}>
+                    <View style={styles.overlayContent}>
+               
+                        <Greeting />
+                        <DonationGoal />
+                        
+                        <View style={styles.featureCardsGrid}>
+                            <FeatureCard 
+                                title="Round up" 
+                                description="$25 Round Up"
+                                lastDonation="Last month"
+                                iconName="card"
+                            />
+                            <FeatureCard 
+                                title="Quick Donate" 
+                                description="5 Days Since"
+                                lastDonation="Last donation"
+                                iconName="flash"
+                            />
+                            <FeatureCard 
+                                title="Akhirah Portfolio" 
+                                description="5 Campaigns" 
+                                lastDonation="Supported"
+                                iconName="pie-chart"
+                            />
+                            <FeatureCard 
+                                title="Auto Donate" 
+                                description="Next donation:" 
+                                lastDonation="Palestine Relief"
+                                iconName="refresh"
+                            />
+                        </View>
+                        <View style={styles.calculatorsSection}>
+                            <Text style={styles.sectionTitle}>Calculators</Text>
+                                                    <ScrollView 
+                            horizontal 
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={styles.calculatorsRow}
+                            style={styles.calculatorsScrollView}
+                        >
+                                <CalculatorButton title="Zakat" iconName="cube"/>
+                                <CalculatorButton title="Fidya" iconName="heart"/>
+                                <CalculatorButton title="Aqiqah" iconName="paw"/>
+                                <CalculatorButton title="Kafarrah" iconName="gift"/>
+                            </ScrollView>
+                        </View>
                     </View>
                 </View>
-                <View style={styles.calculatorsSection}>
-                    <Text style={styles.sectionTitle}>Calculators</Text>
-                    <ScrollView 
-                        horizontal 
-                        showsHorizontalScrollIndicator={false}
-                        contentContainerStyle={styles.calculatorsRow}
-                    >
-                        <CalculatorButton title="Zakat" iconName="cube"/>
-                        <CalculatorButton title="Fidya" iconName="heart"/>
-                        <CalculatorButton title="Aqiqah" iconName="paw"/>
-                        <CalculatorButton title="Kafarrah" iconName="gift"/>
-                    </ScrollView>
-                </View>
-            </ImageBackground>
 
             {/* Emergency Response Section */}
             <View style={styles.emergencySection}>
@@ -139,87 +146,59 @@ export default function HomeScreen() {
             <View style={styles.volunteerSection}>
                 <Text style={styles.volunteerText}>Volunteer with us</Text>
             </View>
-        </ScrollView>
+            </ScrollView>
+        </LinearGradient>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
-        backgroundColor: 'white'
+        flex: 1
+    },
+    scrollView: {
+        flex: 1
     },
     backgroundSection: {
         height: height * 0.7,
         overflow: 'hidden'
     },
-    decorativeCircle1: {
-        position: 'absolute',
-        top: -height * 0.4,
-        left: '50%',
-        width: width * 2.7,
-        height: width * 2.7,
-        borderRadius: width * 1.35,
-        backgroundColor: 'rgba(255, 255, 255, 0.1)',
-        transform: [{ translateX: -width * 1.35 }],
-        zIndex: 1
-    },
-    decorativeCircle2: {
-        position: 'absolute',
-        top: -height * 0.1,
-        left: -width * 0.15,
-        width: width * 0.5,
-        height: width * 0.5,
-        borderRadius: width * 0.25,
-        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-        zIndex: 1
-    },
-    decorativeVector: {
-        position: 'absolute',
-        top: -height * 0.08,
-        left: -width * 0.12,
-        width: width * 0.5,
-        height: height * 0.14,
-        backgroundColor: 'rgba(255, 255, 255, 0.03)',
-        borderRadius: 20,
-        zIndex: 1
-    },
     overlayContent: {
-        position: 'relative',
-        zIndex: 2,
         flex: 1,
-        paddingTop: 30,
-        paddingHorizontal: 20,
-        paddingBottom: 40
+        paddingHorizontal: 16,
     },
-
+    logo: {
+        width: 217,
+        height: 285,
+        marginBottom: 20
+    },
     featureCardsGrid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         gap: 15,
-        marginTop: 23
+        marginTop: 24
     },
     calculatorsSection: {
-        paddingLeft: 16,
-        paddingVertical: 30,
-        minHeight: 150,
-        marginTop: 16
+        marginTop: 32,
     },
     sectionTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#5A606D',
+        color: '#000000',
         marginBottom: 16,
         fontFamily: 'ProximaNova-Bold'
     },
     calculatorsRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        gap: 15
+        gap: 15,
+    },
+    calculatorsScrollView: {
+        backgroundColor: 'transparent',
     },
     emergencySection: {
         paddingHorizontal: 20,
-        paddingVertical: 30
+        paddingVertical: 10
     },
     eventsSection: {
         paddingHorizontal: 20,
@@ -233,7 +212,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         gap: 15
     },
-
     volunteerSection: {
         alignItems: 'center',
         paddingVertical: 20

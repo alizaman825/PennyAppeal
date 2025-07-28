@@ -1,5 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { Dimensions, StyleSheet, Text, View } from 'react-native';
+
+const { width, height } = Dimensions.get('window');
 
 export const Greeting = () => (
   <View style={styles.greetingContainer}>
@@ -15,9 +17,15 @@ export const Greeting = () => (
 const styles = StyleSheet.create({
     greetingContainer: {
         flexDirection: 'row',
-        justifyContent: 'flex-end',
+        justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 30,
+        paddingTop: 50, // Move up to notch area
+    },
+    logo: {
+        width: width * 0.12, // Responsive to screen width
+        height: width * 0.12,
+        maxWidth: 60,
+        maxHeight: 60
     },
     headerRight: {
         flexDirection: 'row',
