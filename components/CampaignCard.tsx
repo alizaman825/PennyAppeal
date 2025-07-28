@@ -1,74 +1,123 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { Dimensions, ImageBackground, Platform, StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+
+const { width } = Dimensions.get('window');
 
 interface CampaignCardProps {
-    title: string;
-    image: any;
-    donors?: string;
+  title: string;
+  image: any; // Can be require() or { uri: string }
+  donors?: string;
+  onPress?: () => void;
+  width?: number; // Custom width prop
+  showDonors?: boolean; // Control whether to show donor count
 }
 
-export const CampaignCard = ({title, image, donors = "250 Donors"} : CampaignCardProps) => (
-    <View style={styles.campaignCard}>
-        <Image source={image} style={styles.campaignImage} />
-        <View style={styles.campaignOverlay}>
-            <View style={styles.campaignContent}>
-                <Text style={styles.campaignTitle}>{title}</Text>
-                <View style={styles.campaignDonors}>
-                    <Ionicons name="people" size={16} color="rgba(91, 96, 109, 0.7)" />
-                    <Text style={styles.campaignDonorsText}>{donors}</Text>
-                </View>
+const CampaignCard = ({ 
+  title, 
+  image, 
+  donors = "250 Donors",
+  width: customWidth,
+  showDonors = true
+}: CampaignCardProps) => {
+  return (
+    <View style={[styles.cardContainer, ...(customWidth ? [{ width: customWidth }] : [])]}>
+      {/* ImageBackground with top and bottom right rounded corners */}
+      <ImageBackground
+        source={image}
+        style={styles.imageBackground}
+        imageStyle={styles.imageStyle}
+      >
+        {/* White info box with bottom rounded corners */}
+        <View style={styles.infoContainer}>
+          <Text style={styles.title}>{title}</Text>
+          {showDonors && (
+            <View style={styles.donorRow}>
+              <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+                <Path
+                  fill="#444"
+                  d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                />
+              </Svg>
+              <Text style={styles.donorText}>{donors}</Text>
             </View>
+          )}
         </View>
+      </ImageBackground>
     </View>
-);
+  );
+};
 
 const styles = StyleSheet.create({
-    campaignCard: {
-        width: 324,
-        backgroundColor: '#FFFFFF',
-        borderRadius: 20,
-        overflow: 'hidden',
+  cardContainer: {
+    width: width * 0.8,
+    alignSelf: 'center',
+    marginTop: 15,
+    marginBottom: 20, // Add space for shadow
+    backgroundColor: '#fff',
+    borderRadius: 25,
+    height: 240,
+    ...Platform.select({
+      ios: {
         shadowColor: '#000',
-        shadowOffset: {
-            width: 0,
-            height: 2
-        },
+        shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.1,
-        shadowRadius: 8,
-        elevation: 5
-    },
-    campaignImage: {
-        width: '100%',
-        height: 183,
-        resizeMode: 'cover'
-    },
-    campaignOverlay: {
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: 76,
-        backgroundColor: 'rgba(255, 255, 255, 0.9)'
-    },
-    campaignContent: {
-        padding: 20,
-        paddingTop: 10
-    },
-    campaignTitle: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        color: '#3B3F49',
-        marginBottom: 5,
-        fontFamily: 'ProximaNova-Bold'
-    },
-    campaignDonors: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 5
-    },
-    campaignDonorsText: {
-        fontSize: 14,
-        color: 'rgba(91, 96, 109, 0.7)',
-        fontFamily: 'ProximaNova-Regular'
-    }
-}); 
+        shadowRadius: 6,
+      },
+      android: {
+        elevation: 6,
+      },
+    }),
+  },
+  imageBackground: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'flex-end',
+    borderRadius: 25,
+    overflow: 'hidden', // Move overflow hidden here instead
+  },
+  imageStyle: {
+    borderTopLeftRadius: 25,
+    borderTopRightRadius: 25,
+    borderBottomRightRadius: 25,
+  },
+  infoContainer: {
+    backgroundColor: 'white',
+    padding: 16,
+    borderBottomLeftRadius: 25,
+    borderBottomRightRadius: 25,
+    borderTopLeftRadius: 25,
+    height: 100,
+    justifyContent: 'center',
+    marginBottom: -10, // Extend slightly beyond the card for shadow space
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 0.2,
+        shadowRadius: 10,
+      },
+      android: {
+        elevation: 12,
+      },
+    }),
+  },
+  
+  title: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#222',
+    marginBottom: 8,
+  },
+  donorRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  donorText: {
+    marginLeft: 8,
+    fontSize: 14,
+    color: '#444',
+  },
+});
+
+export default CampaignCard;

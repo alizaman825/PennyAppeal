@@ -1,4 +1,4 @@
-import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 interface CalculatorButtonProps {
     title: string;
@@ -44,16 +44,19 @@ const styles = StyleSheet.create({
         width: width * 0.28,
         borderRadius: 11,
         backgroundColor: '#FFFFFF',
-        shadowColor: "#8f8f8f",
-        shadowOffset: {
-          width: 0,
-          height: 5,
-        },
-        shadowOpacity:  0.20,
-        shadowRadius: 5.62,
-        elevation: 7,
         borderWidth: 0,
-        overflow: 'hidden'
+        overflow: 'hidden',
+        ...Platform.select({
+            ios: {
+                shadowColor: '#000',
+                shadowOffset: { width: 0, height: 6 },
+                shadowOpacity: 0.35,
+                shadowRadius: 10,
+            },
+            android: {
+                elevation: 20,
+            },
+        }),
     },
     calculatorIcon: {
         marginBottom: 10

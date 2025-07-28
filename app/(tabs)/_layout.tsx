@@ -6,16 +6,12 @@ import { Platform } from 'react-native';
 import { HapticTab } from '@/components/HapticTab';
 import TabBarBackground from '@/components/ui/TabBarBackground';
 import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  const colors = Colors[colorScheme ?? 'light'];
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: colors.primary,
+        tabBarActiveTintColor: Colors.primary,
         tabBarInactiveTintColor: '#3B3F49',
         headerShown: false,
         tabBarButton: HapticTab,
@@ -57,7 +53,7 @@ export default function TabLayout() {
             <Ionicons 
               name="home" 
               size={24} 
-              color={focused ? colors.primary : '#3B3F49'} 
+              color={focused ? Colors.primary : '#3B3F49'} 
             />
           ),
         }}
@@ -70,7 +66,7 @@ export default function TabLayout() {
             <Ionicons 
               name="refresh" 
               size={24} 
-              color={focused ? colors.primary : '#3B3F49'} 
+              color={focused ? Colors.primary : '#3B3F49'} 
             />
           ),
         }}
@@ -83,7 +79,7 @@ export default function TabLayout() {
             <Ionicons 
               name="card" 
               size={24} 
-              color={focused ? colors.primary : '#3B3F49'} 
+              color={focused ? Colors.primary : '#3B3F49'} 
             />
           ),
         }}
@@ -96,7 +92,7 @@ export default function TabLayout() {
             <Ionicons 
               name="pie-chart" 
               size={24} 
-              color={focused ? colors.primary : '#3B3F49'} 
+              color={focused ? Colors.primary : '#3B3F49'} 
             />
           ),
         }}
@@ -109,7 +105,7 @@ export default function TabLayout() {
             <Ionicons 
               name="person" 
               size={24} 
-              color={focused ? colors.primary : '#3B3F49'} 
+              color={focused ? Colors.primary : '#3B3F49'} 
             />
           ),
         }}

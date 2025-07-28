@@ -1,5 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
@@ -9,7 +8,11 @@ export const Greeting = () => (
       <Text style={styles.greetingText}>
         <Text style={styles.greetingBold}>Salam,</Text> Ahmed
       </Text>
-      <Ionicons name="search" size={24} color="#FFFFFF" />
+      <Image 
+        source={require('../assets/images/ic_outline-search.png')} 
+        style={styles.searchIcon}
+        resizeMode="contain"
+      />
     </View>
   </View>
 );
@@ -40,5 +43,10 @@ const styles = StyleSheet.create({
     greetingBold: {
         fontWeight: 'bold',
         fontFamily: 'ProximaNova-Bold'
+    },
+    searchIcon: {
+        width: 24,
+        height: 24,
+        tintColor: '#FFFFFF'
     }
 }); 

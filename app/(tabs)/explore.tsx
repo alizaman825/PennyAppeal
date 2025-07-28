@@ -3,11 +3,9 @@ import { Image } from 'expo-image';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+
 
 export default function TabTwoScreen() {
-  const colorScheme = useColorScheme();
-  const colors = Colors[colorScheme ?? 'light'];
 
   const campaigns = [
     {
@@ -43,7 +41,7 @@ export default function TabTwoScreen() {
     <View style={styles.container}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         {/* Header */}
-        <View style={[styles.header, { backgroundColor: colors.primary }]}>
+        <View style={[styles.header, { backgroundColor: Colors.primary }]}>
           <Text style={styles.headerTitle}>Explore Campaigns</Text>
           <Text style={styles.headerSubtitle}>Make a difference today</Text>
         </View>
@@ -51,41 +49,41 @@ export default function TabTwoScreen() {
         {/* Campaigns List */}
         <View style={styles.campaignsContainer}>
           {campaigns.map((campaign) => (
-            <TouchableOpacity key={campaign.id} style={[styles.campaignCard, { backgroundColor: colors.cardBackground }]}>
+            <TouchableOpacity key={campaign.id} style={[styles.campaignCard, { backgroundColor: Colors.cardBackground }]}>
               <Image source={campaign.image} style={styles.campaignImage} contentFit="cover" />
               <View style={styles.campaignContent}>
-                <Text style={[styles.campaignTitle, { color: colors.textDark }]}>{campaign.title}</Text>
-                <Text style={[styles.campaignDescription, { color: colors.textLight }]}>{campaign.description}</Text>
+                <Text style={[styles.campaignTitle, { color: Colors.textDark }]}>{campaign.title}</Text>
+                <Text style={[styles.campaignDescription, { color: Colors.textLight }]}>{campaign.description}</Text>
                 
                 {/* Progress Section */}
                 <View style={styles.progressSection}>
                   <View style={styles.progressRow}>
-                    <Text style={[styles.progressText, { color: colors.textDark }]}>
+                    <Text style={[styles.progressText, { color: Colors.textDark }]}>
                       Raised: {campaign.raised}
                     </Text>
-                    <Text style={[styles.progressText, { color: colors.textDark }]}>
+                    <Text style={[styles.progressText, { color: Colors.textDark }]}>
                       Goal: {campaign.goal}
                     </Text>
                   </View>
-                  <View style={styles.progressBar}>
+                  <View style={styles.progressBarContainer}>
                     <View 
                       style={[
-                        styles.progressFill, 
+                        styles.progressBar, 
                         { 
                           width: `${campaign.progress}%`, 
-                          backgroundColor: colors.progressGreen 
+                          backgroundColor: Colors.progressGreen 
                         }
                       ]} 
                     />
                   </View>
-                  <Text style={[styles.progressPercentage, { color: colors.primary }]}>
+                  <Text style={[styles.progressPercentage, { color: Colors.primary }]}>
                     {campaign.progress}% Complete
                   </Text>
                 </View>
 
-                <TouchableOpacity style={[styles.donateButton, { backgroundColor: colors.primary }]}>
+                <TouchableOpacity style={[styles.donateButton, { backgroundColor: Colors.primary }]}>
                   <Text style={styles.donateButtonText}>Donate Now</Text>
-                  <Ionicons name="heart" size={16} color={colors.white} />
+                  <Ionicons name="heart" size={16} color={Colors.white} />
                 </TouchableOpacity>
               </View>
             </TouchableOpacity>
@@ -94,23 +92,23 @@ export default function TabTwoScreen() {
 
         {/* Quick Actions */}
         <View style={styles.quickActionsContainer}>
-          <Text style={[styles.sectionTitle, { color: colors.textDark }]}>Quick Actions</Text>
+          <Text style={[styles.sectionTitle, { color: Colors.textDark }]}>Quick Actions</Text>
           <View style={styles.quickActionsGrid}>
-            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: colors.cardBackground }]}>
-              <Ionicons name="calculator" size={24} color={colors.primary} />
-              <Text style={[styles.quickActionText, { color: colors.textDark }]}>Zakat Calculator</Text>
+            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: Colors.cardBackground }]}>
+              <Ionicons name="calculator" size={24} color={Colors.primary} />
+              <Text style={[styles.quickActionText, { color: Colors.textDark }]}>Zakat Calculator</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: colors.cardBackground }]}>
-              <Ionicons name="calendar" size={24} color={colors.primary} />
-              <Text style={[styles.quickActionText, { color: colors.textDark }]}>Prayer Times</Text>
+            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: Colors.cardBackground }]}>
+              <Ionicons name="calendar" size={24} color={Colors.primary} />
+              <Text style={[styles.quickActionText, { color: Colors.textDark }]}>Prayer Times</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: colors.cardBackground }]}>
-              <Ionicons name="location" size={24} color={colors.primary} />
-              <Text style={[styles.quickActionText, { color: colors.textDark }]}>Find Mosques</Text>
+            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: Colors.cardBackground }]}>
+              <Ionicons name="location" size={24} color={Colors.primary} />
+              <Text style={[styles.quickActionText, { color: Colors.textDark }]}>Find Mosques</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: colors.cardBackground }]}>
-              <Ionicons name="book" size={24} color={colors.primary} />
-              <Text style={[styles.quickActionText, { color: colors.textDark }]}>Islamic Resources</Text>
+            <TouchableOpacity style={[styles.quickActionButton, { backgroundColor: Colors.cardBackground }]}>
+              <Ionicons name="book" size={24} color={Colors.primary} />
+              <Text style={[styles.quickActionText, { color: Colors.textDark }]}>Islamic Resources</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -188,14 +186,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
   },
-  progressBar: {
+  progressBarContainer: {
     height: 6,
     backgroundColor: '#E0E0E0',
     borderRadius: 3,
     overflow: 'hidden',
     marginBottom: 8,
   },
-  progressFill: {
+  progressBar: {
     height: '100%',
     borderRadius: 3,
   },

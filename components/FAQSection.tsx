@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 export const FAQSection = () => (
     <View style={styles.faqSection}>
         <Text style={styles.faqTitle}>Frequently Asked Questions</Text>
-        <Ionicons name="chevron-down" size={16} color="#FFFFFF" />
+        <Ionicons name="chevron-forward" color="#FFFFFF" size={15} fontWeight='bold' />
     </View>
 );
 
@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     faqSection: {
         backgroundColor: '#FF9C27',
         marginHorizontal: 20,
-        marginVertical: 20,
+        marginVertical: 35,
         padding: 20,
         borderRadius: 16,
         flexDirection: 'row',
@@ -20,8 +20,8 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     faqTitle: {
-        fontSize: 16,
-        fontWeight: 'bold',
+        fontSize: 18,
+        fontWeight: '600',
         color: '#FFFFFF',
         fontFamily: 'ProximaNova-Bold'
     }

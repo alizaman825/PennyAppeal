@@ -1,5 +1,5 @@
 import { CalculatorButton } from '@/components/CalculatorButton';
-import { CampaignCard } from '@/components/CampaignCard';
+import CampaignCard from '@/components/CampaignCard';
 import { DonationGoal } from '@/components/DonationGoal';
 import { FAQSection } from '@/components/FAQSection';
 import { FeatureCard } from '@/components/FeatureCard';
@@ -18,7 +18,7 @@ const {width, height} = Dimensions.get('window');
 export default function HomeScreen() {
     return (
             <LinearGradient
-                    colors={['#D65A00', '#EF7D00', '#FF9A3C', '#FFFFFF']}
+                    colors={['#E6894A', '#F2A266', '#FFB870', '#FFFFFF']}
                     locations={[0, 0.25, 0.5, 0.75]}
                     style={styles.container}
                 >
@@ -62,7 +62,7 @@ export default function HomeScreen() {
                             />
                         </View>
                         <View style={styles.calculatorsSection}>
-                            <Text style={styles.sectionTitle}>Calculators</Text>
+                            <Text style={styles.calculatorsSectionTitle}>Calculators</Text>
                                                     <ScrollView 
                             horizontal 
                             showsHorizontalScrollIndicator={false}
@@ -87,31 +87,19 @@ export default function HomeScreen() {
                     contentContainerStyle={styles.campaignsRow}
                 >
                     <CampaignCard 
-                        title="Donate for Pakistan Flood" 
-                        image={require('@/assets/images/background.png')}
+                        title="Donate for Pakistan Flood"
+                        image={require('@/assets/images/pakistan-flood.png')}
+                        donors="250 Donors"
                     />
                     <CampaignCard 
-                        title="Donate for Pakistan Flood" 
-                        image={require('@/assets/images/background.png')}
-                    />
-                </ScrollView>
-            </View>
-
-            {/* Events Section */}
-            <View style={styles.eventsSection}>
-                <Text style={styles.sectionTitle}>Events</Text>
-                <ScrollView 
-                    horizontal 
-                    showsHorizontalScrollIndicator={false}
-                    contentContainerStyle={styles.campaignsRow}
-                >
-                    <CampaignCard 
-                        title="Sh. Assim Al Hakeem Tour - Feb 17th - Edmonton" 
-                        image={require('@/assets/images/background.png')}
+                        title="Yemen Crisis Relief"
+                        image={{uri: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop"}}
+                        donors="180 Donors"
                     />
                     <CampaignCard 
-                        title="Sh. Assim Al Hakeem Tour - Feb 17th - Edmonton" 
-                        image={require('@/assets/images/background.png')}
+                        title="Syria Emergency Aid"
+                        image={{uri: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop"}}
+                        donors="320 Donors"
                     />
                 </ScrollView>
             </View>
@@ -125,16 +113,48 @@ export default function HomeScreen() {
                     contentContainerStyle={styles.campaignsRow}
                 >
                     <CampaignCard 
-                        title="Winter Relief For Yemen, Libya, Pales.." 
-                        image={require('@/assets/images/background.png')}
+                        title="Winter Relief For Yemen, Libya, Palestine"
+                        image={{uri: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop"}}
+                        donors="450 Donors"
+                        width={width * 0.45}
+                        showDonors={false}
                     />
                     <CampaignCard 
-                        title="Flood response in Pakistan" 
-                        image={require('@/assets/images/background.png')}
+                        title="Flood Response in Pakistan"
+                        image={require('@/assets/images/pakistan-flood.png')}
+                        donors="380 Donors"
+                        width={width * 0.45}
+                        showDonors={false}
                     />
                     <CampaignCard 
-                        title="Flood response in Pakistan" 
-                        image={require('@/assets/images/background.png')}
+                        title="Education for Syrian Refugees"
+                        image={{uri: "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=400&h=300&fit=crop"}}
+                        donors="290 Donors"
+                        width={width * 0.45}
+                        showDonors={false}
+                    />
+                </ScrollView>
+            </View>
+
+            {/* Events Section */}
+            <View style={styles.eventsSection}>
+                <Text style={styles.sectionTitle}>Events</Text>
+                <ScrollView 
+                    horizontal 
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.campaignsRow}
+                >
+                    <CampaignCard 
+                        title="Sh. Assim Al Hakeem Tour - Feb 17th - Edmonton"
+                        image={{uri: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=300&fit=crop"}}
+                        donors="150 Attendees"
+                        showDonors={false}
+                    />
+                    <CampaignCard 
+                        title="Islamic Conference 2024"
+                        image={{uri: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&h=300&fit=crop"}}
+                        donors="200 Registered"
+                        showDonors={false}
                     />
                 </ScrollView>
             </View>
@@ -156,7 +176,8 @@ const styles = StyleSheet.create({
         flex: 1
     },
     scrollView: {
-        flex: 1
+        flex: 1,
+        marginBottom: 10,
     },
     backgroundSection: {
         height: height * 0.7,
@@ -180,13 +201,20 @@ const styles = StyleSheet.create({
     },
     calculatorsSection: {
         marginTop: 32,
+        gap:20
     },
     sectionTitle: {
-        fontSize: 18,
-        fontWeight: 'bold',
+        fontSize: 24,
+        fontWeight: '600',
+        color: '#5A606D',
+        fontFamily: 'ProximaNova-Bold',
+   
+    },
+    calculatorsSectionTitle: {
+        fontSize: 24,
+        fontWeight: '600',
         color: '#000000',
-        marginBottom: 16,
-        fontFamily: 'ProximaNova-Bold'
+        fontFamily: 'ProximaNova-Bold',
     },
     calculatorsRow: {
         flexDirection: 'row',
@@ -198,28 +226,33 @@ const styles = StyleSheet.create({
     },
     emergencySection: {
         paddingHorizontal: 20,
-        paddingVertical: 10
+        marginTop:20,
     },
     eventsSection: {
         paddingHorizontal: 20,
-        paddingVertical: 30
+      
     },
     featuredSection: {
         paddingHorizontal: 20,
-        paddingVertical: 30
+        paddingVertical: 30,
+    
+           
     },
     campaignsRow: {
         flexDirection: 'row',
-        gap: 15
+        gap: 15,
     },
     volunteerSection: {
         alignItems: 'center',
-        paddingVertical: 20
+        paddingVertical: 0,
+        paddingBottom:110
     },
     volunteerText: {
-        fontSize: 16,
-        fontWeight: 'bold',
+        fontSize: 18,
+        fontWeight: '600',
         color: '#EF7D00',
-        fontFamily: 'ProximaNova-Bold'
+        fontFamily: 'ProximaNova-Bold',
+       
     }
+    
 });
