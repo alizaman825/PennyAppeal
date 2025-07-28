@@ -31,7 +31,7 @@ export default function TabLayout() {
             elevation: 10,
             borderTopLeftRadius: 16,
             borderTopRightRadius: 16,
-            paddingHorizontal: 32,
+            paddingHorizontal: 20, // Reduced for better distribution of 5 tabs
             paddingVertical: 16,
           },
           default: {
@@ -40,7 +40,7 @@ export default function TabLayout() {
             elevation: 10,
             borderTopLeftRadius: 16,
             borderTopRightRadius: 16,
-            paddingHorizontal: 32,
+            paddingHorizontal: 20, // Reduced for better distribution of 5 tabs
             paddingVertical: 16,
           },
         }),
@@ -108,6 +108,12 @@ export default function TabLayout() {
               color={focused ? Colors.primary : '#3B3F49'} 
             />
           ),
+        }}
+      />
+      <Tabs.Screen
+        name="explore"
+        options={{
+          href: null, // This hides the tab from the tab bar
         }}
       />
     </Tabs>

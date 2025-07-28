@@ -50,7 +50,7 @@ export const FeatureCard = ({title, description, iconName, color = "#FF6B35", la
     );
 };
 
-const { width } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
     featureCard: {
@@ -64,43 +64,54 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.11,
         shadowRadius: 15.22,
         elevation: 5,
-        height: 100
+        minHeight: height * 0.1, // Minimum height for consistency
+        // Remove fixed height to allow dynamic sizing
     },
     gradientBackground: {
         borderRadius: 16,
-        padding: 15,
-        flex: 1
+        padding: width * 0.035, // Responsive padding
+        flex: 1,
+        justifyContent: 'space-between', // Distribute content evenly
+        minHeight: height * 0.08, // Ensure minimum content area
     },
     featureCardContent: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'flex-start'
+        alignItems: 'flex-start',
+        flex: 1, // Allow content to expand
     },
     featureCardText: {
         flex: 1,
+        justifyContent: 'space-between', // Distribute text evenly
     },
     featureCardTitle: {
-        fontSize: 16,
+        fontSize: width * 0.04, // Responsive font size
         fontWeight: 'bold',
         color: 'rgba(0, 0, 0, 0.8)',
         marginBottom: 8,
-        fontFamily: 'ProximaNova-Bold'
+        fontFamily: 'ProximaNova-Bold',
+        flexWrap: 'wrap', // Allow text wrapping
     },
     featureCardDescription: {
-        fontSize: 14,
+        fontSize: width * 0.035, // Responsive font size
         color: 'rgba(0, 0, 0, 0.5)',
-        lineHeight: 18,
-        marginTop: 16,
-        fontFamily: 'ProximaNova-Regular'
+        lineHeight: width * 0.045,
+        marginTop: 'auto', // Push to bottom if space allows
+        fontFamily: 'ProximaNova-Regular',
+        flexWrap: 'wrap', // Allow text wrapping
     },
     featureCardDescriptionLastDonation: {
-        fontSize: 14,
+        fontSize: width * 0.035, // Responsive font size
         color: 'rgba(0, 0, 0, 0.5)',
-        lineHeight: 18,
-        fontFamily: 'ProximaNova-Regular'
+        lineHeight: width * 0.045,
+        fontFamily: 'ProximaNova-Regular',
+        flexWrap: 'wrap', // Allow text wrapping
     },
     icon: {
-        width: 28,
-        height: 25
+        width: width * 0.07, // Responsive icon size
+        height: width * 0.063,
+        maxWidth: 32,
+        maxHeight: 28,
+        alignSelf: 'flex-start', // Keep icon at top
     }
 }); 

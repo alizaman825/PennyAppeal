@@ -1,5 +1,7 @@
 import { Dimensions, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
+const { width, height } = Dimensions.get('window');
+
 interface CalculatorButtonProps {
     title: string;
     iconName: string;
@@ -35,12 +37,11 @@ export const CalculatorButton = ({title, iconName} : CalculatorButtonProps) => {
     );
 };
 
-const width = Dimensions.get('window').width;
 const styles = StyleSheet.create({
     calculatorButton: {
         flex: 1,
         alignItems: 'center',
-        paddingVertical: 20,
+        paddingVertical: height * 0.025, // Responsive padding
         width: width * 0.28,
         borderRadius: 11,
         backgroundColor: '#FFFFFF',
@@ -49,24 +50,26 @@ const styles = StyleSheet.create({
         ...Platform.select({
             ios: {
                 shadowColor: '#000',
-                shadowOffset: { width: 0, height: 6 },
-                shadowOpacity: 0.35,
-                shadowRadius: 10,
+                shadowOffset: { width: 0, height: 16 },
+                shadowOpacity: 0.5,
+                shadowRadius: 20,
             },
             android: {
-                elevation: 20,
+                elevation: 25,
             },
         }),
     },
     calculatorIcon: {
-        marginBottom: 10
+        marginBottom: height * 0.012 // Responsive margin
     },
     icon: {
-        width: 52.57,
-        height: 48
+        width: width * 0.13, // Responsive icon width
+        height: width * 0.12, // Responsive icon height
+        maxWidth: 60,
+        maxHeight: 55
     },
     calculatorText: {
-        fontSize: 16,
+        fontSize: width * 0.04, // Responsive font size
         fontWeight: 'bold',
         color: '#5A606D',
         fontFamily: 'ProximaNova-Bold'

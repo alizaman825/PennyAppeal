@@ -2,7 +2,7 @@ import React from 'react';
 import { Dimensions, ImageBackground, Platform, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-const { width } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 interface CampaignCardProps {
   title: string;
@@ -56,7 +56,9 @@ const styles = StyleSheet.create({
     marginBottom: 20, // Add space for shadow
     backgroundColor: '#fff',
     borderRadius: 25,
-    height: 240,
+    height: height * 0.3, // Responsive height (30% of screen)
+    minHeight: 220,
+    maxHeight: 280,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -83,11 +85,13 @@ const styles = StyleSheet.create({
   },
   infoContainer: {
     backgroundColor: 'white',
-    padding: 16,
+    padding: width * 0.04, // Responsive padding
     borderBottomLeftRadius: 25,
     borderBottomRightRadius: 25,
     borderTopLeftRadius: 25,
-    height: 100,
+    height: height * 0.12, // Responsive height (12% of screen)
+    minHeight: 85,
+    maxHeight: 110,
     justifyContent: 'center',
     marginBottom: -10, // Extend slightly beyond the card for shadow space
     ...Platform.select({
@@ -104,7 +108,7 @@ const styles = StyleSheet.create({
   },
   
   title: {
-    fontSize: 18,
+    fontSize: width * 0.045, // Responsive font size
     fontWeight: '600',
     color: '#222',
     marginBottom: 8,
@@ -115,7 +119,7 @@ const styles = StyleSheet.create({
   },
   donorText: {
     marginLeft: 8,
-    fontSize: 14,
+    fontSize: width * 0.035, // Responsive font size
     color: '#444',
   },
 });

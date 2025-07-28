@@ -11,8 +11,8 @@ export const FAQSection = () => (
 const styles = StyleSheet.create({
     faqSection: {
         backgroundColor: '#FF9C27',
-        marginHorizontal: 20,
-        marginVertical: 35,
+        marginHorizontal: 0,
+        marginVertical: 15,
         padding: 20,
         borderRadius: 16,
         flexDirection: 'row',

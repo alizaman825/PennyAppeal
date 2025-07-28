@@ -4,6 +4,11 @@ const { width, height } = Dimensions.get('window');
 
 export const Greeting = () => (
   <View style={styles.greetingContainer}>
+    <Image 
+      source={require('../assets/images/logo.png')} 
+      style={styles.logo}
+      resizeMode="contain"
+    />
     <View style={styles.headerRight}>
       <Text style={styles.greetingText}>
         <Text style={styles.greetingBold}>Salam,</Text> Ahmed
@@ -22,13 +27,13 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingTop: 50, // Move up to notch area
+        paddingTop: 5, // Move up to notch area
     },
     logo: {
-        width: width * 0.12, // Responsive to screen width
-        height: width * 0.12,
-        maxWidth: 60,
-        maxHeight: 60
+        width: width * 0.45, // Smaller than 0.6 (was 4x, now ~3x)
+        height: width * 0.45,
+        maxWidth: 210, // Smaller than 280
+        maxHeight: 210
     },
     headerRight: {
         flexDirection: 'row',
@@ -36,7 +41,7 @@ const styles = StyleSheet.create({
         gap: 15
     },
     greetingText: {
-        fontSize: 24,
+        fontSize: width * 0.06, // Responsive font size
         color: '#FFFFFF',
         fontFamily: 'ProximaNova-Regular'
     },
@@ -45,8 +50,8 @@ const styles = StyleSheet.create({
         fontFamily: 'ProximaNova-Bold'
     },
     searchIcon: {
-        width: 24,
-        height: 24,
+        width: width * 0.06, // Responsive icon size
+        height: width * 0.06,
         tintColor: '#FFFFFF'
     }
 }); 

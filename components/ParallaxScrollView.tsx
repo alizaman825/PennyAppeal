@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactElement } from 'react';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import Animated, {
     interpolate,
     useAnimatedRef,
@@ -10,7 +10,8 @@ import Animated, {
 import { ThemedView } from '@/components/ThemedView';
 import { useBottomTabOverflow } from '@/components/ui/TabBarBackground';
 
-const HEADER_HEIGHT = 250;
+const { height } = Dimensions.get('window');
+const HEADER_HEIGHT = height * 0.3; // Responsive header height (30% of screen)
 
 type Props = PropsWithChildren<{
   headerImage: ReactElement;
