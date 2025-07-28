@@ -16,29 +16,36 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textLight,
+        tabBarInactiveTintColor: '#3B3F49',
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarBackground: TabBarBackground,
         tabBarStyle: Platform.select({
           ios: {
-            // Use a transparent background on iOS to show the blur effect
             position: 'absolute',
-            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            backgroundColor: '#FFFFFF',
             borderTopWidth: 0,
             shadowColor: '#000',
             shadowOffset: {
               width: 0,
               height: -2,
             },
-            shadowOpacity: 0.1,
-            shadowRadius: 8,
+            shadowOpacity: 0.25,
+            shadowRadius: 16,
             elevation: 10,
+            borderTopLeftRadius: 16,
+            borderTopRightRadius: 16,
+            paddingHorizontal: 32,
+            paddingVertical: 16,
           },
           default: {
-            backgroundColor: 'rgba(255, 255, 255, 0.95)',
+            backgroundColor: '#FFFFFF',
             borderTopWidth: 0,
             elevation: 10,
+            borderTopLeftRadius: 16,
+            borderTopRightRadius: 16,
+            paddingHorizontal: 32,
+            paddingVertical: 16,
           },
         }),
       }}>
@@ -48,22 +55,61 @@ export default function TabLayout() {
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons 
-              name={focused ? "home" : "home-outline"} 
+              name="home" 
               size={24} 
-              color={color} 
+              color={focused ? colors.primary : '#3B3F49'} 
             />
           ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="auto-donate"
         options={{
-          title: 'Explore',
+          title: 'Auto Donate',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons 
-              name={focused ? "compass" : "compass-outline"} 
+              name="refresh" 
               size={24} 
-              color={color} 
+              color={focused ? colors.primary : '#3B3F49'} 
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="round-up"
+        options={{
+          title: 'Round up',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons 
+              name="card" 
+              size={24} 
+              color={focused ? colors.primary : '#3B3F49'} 
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="portfolio"
+        options={{
+          title: 'Portfolio',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons 
+              name="pie-chart" 
+              size={24} 
+              color={focused ? colors.primary : '#3B3F49'} 
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons 
+              name="person" 
+              size={24} 
+              color={focused ? colors.primary : '#3B3F49'} 
             />
           ),
         }}
