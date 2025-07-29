@@ -1,4 +1,3 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
 
 interface FeatureCardProps {
@@ -9,7 +8,9 @@ interface FeatureCardProps {
     lastDonation?: string;
 }
 
-export const FeatureCard = ({title, description, iconName, color = "#FF6B35", lastDonation} : FeatureCardProps) => {
+const { width, height } = Dimensions.get('window');
+
+export const FeatureCard = ({ title, description, iconName, color = "#FF6B35", lastDonation }: FeatureCardProps) => {
     const getIconSource = (iconName: string) => {
         switch (iconName) {
             case 'card':
@@ -27,17 +28,14 @@ export const FeatureCard = ({title, description, iconName, color = "#FF6B35", la
 
     return (
         <View style={styles.featureCard}>
-            <LinearGradient
-                colors={['#FFFFFF', 'rgba(255, 255, 255, 0.50)']}
-                start={{ x: 0.5, y: 0 }}
-                end={{ x: 0.5, y: 1 }}
-                style={styles.gradientBackground}
-            >
+            <View style={styles.cardBackground}>
                 <View style={styles.featureCardContent}>
                     <View style={styles.featureCardText}>
                         <Text style={styles.featureCardTitle}>{title}</Text>
                         <Text style={styles.featureCardDescription}>{description}</Text>
-                        <Text style={styles.featureCardDescriptionLastDonation}>{lastDonation}</Text>
+                        {lastDonation && (
+                            <Text style={styles.featureCardDescriptionLastDonation}>{lastDonation}</Text>
+                        )}
                     </View>
                     <Image 
                         source={getIconSource(iconName)} 
@@ -45,12 +43,10 @@ export const FeatureCard = ({title, description, iconName, color = "#FF6B35", la
                         resizeMode="contain"
                     />
                 </View>
-            </LinearGradient>
+            </View>
         </View>
     );
 };
-
-const { width, height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
     featureCard: {
@@ -59,59 +55,57 @@ const styles = StyleSheet.create({
         shadowColor: '#000',
         shadowOffset: {
             width: 0,
-            height: 6.38
+            height: 8
         },
-        shadowOpacity: 0.11,
-        shadowRadius: 15.22,
-        elevation: 5,
-        minHeight: height * 0.1, // Minimum height for consistency
-        // Remove fixed height to allow dynamic sizing
+        shadowOpacity: 0.15,
+        shadowRadius: 20,
+        elevation: 8,
+        minHeight: height * 0.1,
+        backgroundColor: '#FFFFFF',
     },
-    gradientBackground: {
+    cardBackground: {
         borderRadius: 16,
-        padding: width * 0.035, // Responsive padding
+        padding: width * 0.035,
         flex: 1,
-        justifyContent: 'space-between', // Distribute content evenly
-        minHeight: height * 0.08, // Ensure minimum content area
+        justifyContent: 'space-between',
+        minHeight: height * 0.08,
+        backgroundColor: '#FFFFFF',
     },
     featureCardContent: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'flex-start',
-        flex: 1, // Allow content to expand
+        flex: 1,
     },
     featureCardText: {
         flex: 1,
-        justifyContent: 'space-between', // Distribute text evenly
+        justifyContent: 'space-between',
     },
     featureCardTitle: {
-        fontSize: width * 0.04, // Responsive font size
+        fontSize: width * 0.04,
         fontWeight: 'bold',
         color: 'rgba(0, 0, 0, 0.8)',
         marginBottom: 8,
-        fontFamily: 'ProximaNova-Bold',
-        flexWrap: 'wrap', // Allow text wrapping
+        flexWrap: 'wrap',
     },
     featureCardDescription: {
-        fontSize: width * 0.035, // Responsive font size
+        fontSize: width * 0.035,
         color: 'rgba(0, 0, 0, 0.5)',
         lineHeight: width * 0.045,
-        marginTop: 'auto', // Push to bottom if space allows
-        fontFamily: 'ProximaNova-Regular',
-        flexWrap: 'wrap', // Allow text wrapping
+        marginTop: 'auto',
+        flexWrap: 'wrap',
     },
     featureCardDescriptionLastDonation: {
-        fontSize: width * 0.035, // Responsive font size
+        fontSize: width * 0.035,
         color: 'rgba(0, 0, 0, 0.5)',
         lineHeight: width * 0.045,
-        fontFamily: 'ProximaNova-Regular',
-        flexWrap: 'wrap', // Allow text wrapping
+        flexWrap: 'wrap',
     },
     icon: {
-        width: width * 0.07, // Responsive icon size
+        width: width * 0.07,
         height: width * 0.063,
         maxWidth: 32,
         maxHeight: 28,
-        alignSelf: 'flex-start', // Keep icon at top
+        alignSelf: 'flex-start',
     }
 }); 

@@ -4,59 +4,57 @@ import { DonationGoal } from '@/components/DonationGoal';
 import { FAQSection } from '@/components/FAQSection';
 import { FeatureCard } from '@/components/FeatureCard';
 import { Greeting } from '@/components/Greeting';
-import { LinearGradient } from 'expo-linear-gradient';
 import {
-    Dimensions,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View
+  CALCULATORS,
+  DONATION_GOAL,
+  EMERGENCY_CAMPAIGNS,
+  EVENTS,
+  FEATURED_CAMPAIGNS,
+  FEATURE_CARDS
+} from '@/constants/homeData';
+import {
+  Dimensions,
+  ImageBackground,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const {width, height} = Dimensions.get('window');
 
 export default function HomeScreen() {
     return (
-        <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-            <LinearGradient
-                colors={['#F47C04', '#F97C04', '#EC7C04', '#FFE4CC', '#FFFFFF']}
-                locations={[0, 0.15, 0.20, 0.35, 1]}
-                style={styles.gradientContainer}
-            >
-                {/* Background Section */}
-                <View style={styles.backgroundSection}>
-                    <View style={styles.overlayContent}>
-               
-                        <Greeting />
-                        <DonationGoal />
+        <SafeAreaView style={styles.safeArea}>
+            <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+                {/* Background Image Section */}
+                <ImageBackground
+                    source={require('@/assets/images/background.png')}
+                    style={styles.backgroundImage}
+                    resizeMode="stretch"
+                >
+                    <View style={styles.backgroundContent}>
+                        {/* Header Section with Greeting */}
+                        <Greeting userName="Ahmed" />
                         
+                        {/* Donation Goal Section */}
+                        <DonationGoal data={DONATION_GOAL} />
+                        
+                        {/* Feature Cards Grid */}
                         <View style={styles.featureCardsGrid}>
-                            <FeatureCard 
-                                title="Round up" 
-                                description="$25 Round Up"
-                                lastDonation="Last month"
-                                iconName="card"
-                            />
-                            <FeatureCard 
-                                title="Quick Donate" 
-                                description="5 Days Since"
-                                lastDonation="Last donation"
-                                iconName="flash"
-                            />
-                            <FeatureCard 
-                                title="Akhirah Portfolio" 
-                                description="5 Campaigns" 
-                                lastDonation="Supported"
-                                iconName="pie-chart"
-                            />
-                            <FeatureCard 
-                                title="Auto Donate" 
-                                description="$250 Monthly"
-                                lastDonation="Palestine Relief"
-                                iconName="refresh"
-                            />
+                            {FEATURE_CARDS.map((card, index) => (
+                                <FeatureCard 
+                                    key={index}
+                                    title={card.title}
+                                    description={card.description}
+                                    lastDonation={card.lastDonation}
+                                    iconName={card.iconName}
+                                />
+                            ))}
                         </View>
                         
+                        {/* Calculators Section */}
                         <View style={styles.calculatorsSection}>
                             <Text style={styles.calculatorsSectionTitle}>Calculators</Text>
                             <ScrollView 
@@ -65,151 +63,133 @@ export default function HomeScreen() {
                                 contentContainerStyle={styles.calculatorsRow}
                                 style={styles.calculatorsScrollView}
                             >
-                                <CalculatorButton title="Zakat" iconName="cube"/>
-                                <CalculatorButton title="Fidya" iconName="heart"/>
-                                <CalculatorButton title="Aqiqah" iconName="paw"/>
-                                <CalculatorButton title="Kafarrah" iconName="gift"/>
+                                {CALCULATORS.map((calculator, index) => (
+                                    <CalculatorButton 
+                                        key={index}
+                                        title={calculator.title} 
+                                        iconName={calculator.iconName}
+                                    />
+                                ))}
                             </ScrollView>
-                        </View>
-
-
-
-
-                        {/* Emergency Response Section */}
-                        <View style={styles.emergencySection}>
-                            <Text style={styles.sectionTitle}>Emergency Response</Text>
-                            <ScrollView 
-                                horizontal 
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={styles.campaignsRow}
-                            >
-                                <CampaignCard 
-                                    title="Donate for Pakistan Flood"
-                                    image={require('@/assets/images/pakistan-flood.png')}
-                                    donors="250 Donors"
-                                />
-                                <CampaignCard 
-                                    title="Yemen Crisis Relief"
-                                    image={require('@/assets/images/background.png')}
-                                    donors="180 Donors"
-                                />
-                            </ScrollView>
-                        </View>
-
-                        {/* Events Section */}
-                       
-
-                        {/* Featured Section */}
-                        <View style={styles.featuredSection}>
-                            <Text style={styles.sectionTitle}>Featured</Text>
-                            <ScrollView 
-                                horizontal 
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={styles.campaignsRow}
-                            >
-                                <CampaignCard 
-                                    title="Education Fund"
-                                    image={require('@/assets/images/background.png')}
-                                    donors="420 Donors"
-                                    width={width * 0.4}
-                                />
-                                <CampaignCard 
-                                    title="Medical Aid"
-                                    image={require('@/assets/images/background.png')}
-                                    donors="350 Donors"
-                                    width={width * 0.4}
-                                />
-                                <CampaignCard 
-                                    title="Medical Aid"
-                                    image={require('@/assets/images/background.png')}
-                                    donors="350 Donors"
-                                    width={width * 0.4}
-                                />
-                            </ScrollView>
-                        </View>
-
-
-                        <View style={styles.eventsSection}>
-                            <Text style={styles.sectionTitle}>Events</Text>
-                            <ScrollView 
-                                horizontal 
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={styles.campaignsRow}
-                            >
-                                <CampaignCard 
-                                    title="Help Gaza Children"
-                                    image={require('@/assets/images/background.png')}
-                                    donors="320 Donors"
-                                />
-                                 <CampaignCard 
-                                    title="Help Gaza Children"
-                                    image={require('@/assets/images/background.png')}
-                                    donors="320 Donors"
-                                />
-                                 <CampaignCard 
-                                title="Help Gaza Children"
-                                image={require('@/assets/images/background.png')}
-                                donors="320 Donors"
-                            />
-                            </ScrollView>
-                        </View>
-
-                        {/* FAQ Section */}
-                        <View style={styles.faqSection}>
-                            <FAQSection />
-                        </View>
-
-                        {/* Volunteer Section */}
-                        <View style={styles.volunteerSection}>
-                            <Text style={styles.volunteerText}>Become a Volunteer</Text>
                         </View>
                     </View>
+                </ImageBackground>
+
+                {/* White Background Sections */}
+                <View style={styles.whiteSections}>
+                    {/* Emergency Response Section */}
+                    <View style={styles.emergencySection}>
+                        <Text style={{...styles.sectionTitle, marginBottom: 13}}>Emergency Response</Text>
+                        <ScrollView 
+                            horizontal 
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={styles.campaignsRow}
+                        >
+                            {EMERGENCY_CAMPAIGNS.map((campaign, index) => (
+                                <CampaignCard 
+                                    key={index}
+                                    title={campaign.title}
+                                    image={campaign.image}
+                                    donors={campaign.donors}
+                                />
+                            ))}
+                        </ScrollView>
+                    </View>
+
+                    {/* Featured Section */}
+                    <View style={styles.featuredSection}>
+                        <Text style={styles.sectionTitle}>Featured</Text>
+                        <ScrollView 
+                            horizontal 
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={styles.campaignsRow}
+                        >
+                            {FEATURED_CAMPAIGNS.map((campaign, index) => (
+                                <CampaignCard 
+                                    key={index}
+                                    title={campaign.title}
+                                    image={campaign.image}
+                                    donors={campaign.donors}
+                                    width={campaign.width ? width * campaign.width : undefined}
+                                />
+                            ))}
+                        </ScrollView>
+                    </View>
+
+                    {/* Events Section */}
+                    <View style={styles.eventsSection}>
+                        <Text style={styles.sectionTitle}>Events</Text>
+                        <ScrollView 
+                            horizontal 
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={styles.campaignsRow}
+                        >
+                            {EVENTS.map((event, index) => (
+                                <CampaignCard 
+                                    key={index}
+                                    title={event.title}
+                                    image={event.image}
+                                    donors={event.donors}
+                                />
+                            ))}
+                        </ScrollView>
+                    </View>
+
+                    {/* FAQ Section */}
+                    <View style={styles.faqSection}>
+                        <FAQSection />
+                    </View>
+
+                    {/* Volunteer Section */}
+                    <View style={styles.volunteerSection}>
+                        <Text style={styles.volunteerText}>Become a Volunteer</Text>
+                    </View>
                 </View>
-            </LinearGradient>
-        </ScrollView>
+            </ScrollView>
+        </SafeAreaView>
     );
 }
 
 const styles = StyleSheet.create({
+    safeArea: {
+        flex: 1,
+        backgroundColor: '#FFFFFF',
+    },
     scrollView: {
         flex: 1,
-        backgroundColor: '#FFFFFF', // Fallback background
     },
-    gradientContainer: {
-        minHeight: height, // Ensure it covers full screen height minimum
+    backgroundImage: {
+        width: '100%',
+        minHeight: height * 0.67,
     },
-    backgroundSection: {
-        minHeight: height * 0.9, // Minimum coverage
-    },
-    overlayContent: {
+    backgroundContent: {
+        paddingBottom: 20,
         paddingHorizontal: 16,
-        paddingBottom: 20, // Add bottom padding for proper spacing
     },
-    logo: {
-        width: 217,
-        height: 285,
-        marginBottom: 20
+    whiteSections: {
+        backgroundColor: '#FFFFFF',
+        paddingHorizontal: 16,
     },
     featureCardsGrid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         gap: 15,
-        marginTop: 24
+        marginTop: 32,
     },
     calculatorsSection: {
-        marginTop: 24,
-        gap: 20
+        marginTop: 32,
+        gap: 20,
     },
     sectionTitle: {
-        fontSize: 24,
+        fontSize: 18,
         fontWeight: '600',
         color: '#5A606D',
         fontFamily: 'ProximaNova-Bold',
-   
+        marginBottom: 16,
     },
     calculatorsSectionTitle: {
-        fontSize: 24,
+        fontSize: 16,
         fontWeight: '600',
         color: '#000000',
         fontFamily: 'ProximaNova-Bold',
@@ -218,21 +198,21 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         gap: 15,
+        paddingBottom:10
     },
     calculatorsScrollView: {
         backgroundColor: 'transparent',
     },
     emergencySection: {
-        marginTop: 24,
     },
     eventsSection: {
         marginTop: 24,
     },
     faqSection: {
-        marginTop: 1,
+        marginTop: 24,
     },
     featuredSection: {
-        marginTop: 10,
+        marginTop: 24,
     },
     campaignsRow: {
         flexDirection: 'row',
@@ -240,16 +220,14 @@ const styles = StyleSheet.create({
     },
     volunteerSection: {
         alignItems: 'center',
-        marginTop: 2,
-        paddingVertical: 0,
-        marginBottom: 100
+        marginTop: 24,
+        paddingVertical: 20,
+        marginBottom: 100,
     },
     volunteerText: {
         fontSize: 18,
         fontWeight: '600',
         color: '#EF7D00',
         fontFamily: 'ProximaNova-Bold',
-       
-    }
-    
+    },
 });

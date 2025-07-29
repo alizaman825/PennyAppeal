@@ -41,21 +41,20 @@ const styles = StyleSheet.create({
     calculatorButton: {
         flex: 1,
         alignItems: 'center',
-        paddingVertical: height * 0.025, // Responsive padding
+        paddingVertical: 16,
         width: width * 0.28,
         borderRadius: 11,
         backgroundColor: '#FFFFFF',
         borderWidth: 0,
-        overflow: 'hidden',
         ...Platform.select({
             ios: {
                 shadowColor: '#000',
-                shadowOffset: { width: 0, height: 16 },
-                shadowOpacity: 0.5,
-                shadowRadius: 20,
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.1,
+                shadowRadius: 10,
             },
             android: {
-                elevation: 25,
+                elevation: 3,
             },
         }),
     },

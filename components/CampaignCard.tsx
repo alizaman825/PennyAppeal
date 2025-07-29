@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, ImageBackground, Platform, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, Platform, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 const { width, height } = Dimensions.get('window');
@@ -23,11 +23,11 @@ const CampaignCard = ({
   return (
     <View style={[styles.cardContainer, ...(customWidth ? [{ width: customWidth }] : [])]}>
       {/* ImageBackground with top and bottom right rounded corners */}
-      <ImageBackground
+      <Image
         source={image}
-        style={styles.imageBackground}
-        imageStyle={styles.imageStyle}
-      >
+        style={styles.imageStyle}
+        // imageStyle={styles.imageStyle}
+      />
         {/* White info box with bottom rounded corners */}
         <View style={styles.infoContainer}>
           <Text style={styles.title}>{title}</Text>
@@ -43,7 +43,6 @@ const CampaignCard = ({
             </View>
           )}
         </View>
-      </ImageBackground>
     </View>
   );
 };
@@ -52,9 +51,8 @@ const styles = StyleSheet.create({
   cardContainer: {
     width: width * 0.8,
     alignSelf: 'center',
-    marginTop: 15,
-    marginBottom: 20, // Add space for shadow
-    backgroundColor: '#fff',
+    marginBottom: 16, // Add space for shadow
+    backgroundColor: 'white',
     borderRadius: 25,
     height: height * 0.3, // Responsive height (30% of screen)
     minHeight: 220,
@@ -73,15 +71,15 @@ const styles = StyleSheet.create({
   },
   imageBackground: {
     width: '100%',
-    height: '100%',
+    height: 10,
     justifyContent: 'flex-end',
-    borderRadius: 25,
-    overflow: 'hidden', // Move overflow hidden here instead
+    borderTopRightRadius: 25,
   },
   imageStyle: {
+    borderBottomRightRadius: 80,
+    width: '100%',
     borderTopLeftRadius: 25,
     borderTopRightRadius: 25,
-    borderBottomRightRadius: 25,
   },
   infoContainer: {
     backgroundColor: 'white',
@@ -89,22 +87,11 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 25,
     borderBottomRightRadius: 25,
     borderTopLeftRadius: 25,
-    height: height * 0.12, // Responsive height (12% of screen)
-    minHeight: 85,
-    maxHeight: 110,
+    height: height * 0.11, // Responsive height (12% of screen)
     justifyContent: 'center',
-    marginBottom: -10, // Extend slightly beyond the card for shadow space
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.2,
-        shadowRadius: 10,
-      },
-      android: {
-        elevation: 12,
-      },
-    }),
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
   },
   
   title: {

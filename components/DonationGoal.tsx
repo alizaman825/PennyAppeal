@@ -1,23 +1,28 @@
+import { DonationGoalData } from '@/constants/homeData';
 import { Ionicons } from '@expo/vector-icons';
 import { Dimensions, StyleSheet, Text, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-export const DonationGoal = () => (
+interface DonationGoalProps {
+  data: DonationGoalData;
+}
+
+export const DonationGoal = ({ data }: DonationGoalProps) => (
   <View style={styles.goalContainer}>
     <View style={styles.goalRow}>
-      <Text style={styles.goalAmount}>$450</Text>
+      <Text style={styles.goalAmount}>${data.currentAmount.toLocaleString()}</Text>
       <View style={styles.goalCenter}>
-        <Text style={styles.goalText}>2024 donation goal</Text>
+        <Text style={styles.goalText}>{data.goalText}</Text>
         <Ionicons name="information-circle" size={width * 0.04} color="#FFFFFF"/>
       </View>
-      <Text style={styles.goalAmount}>$1,000</Text>
+      <Text style={styles.goalAmount}>${data.goalAmount.toLocaleString()}</Text>
     </View>
     <View style={styles.progressContainer}>
       <View style={styles.progressBarBackground}>
-        <View style={styles.whiteProgressFill}/>
+        <View style={[styles.whiteProgressFill, { width: `${data.secondaryProgressPercentage}%` }]}/>
         <View style={styles.progressBar}>
-          <View style={styles.progressFill}/>
+          <View style={[styles.progressFill, { width: `${data.progressPercentage}%` }]}/>
         </View>
       </View>
     </View>
@@ -26,7 +31,7 @@ export const DonationGoal = () => (
 
 const styles = StyleSheet.create({
     goalContainer: {
-        marginTop: height * 0.01 // Reduced from 0.07 to 0.03
+        marginTop: height * 0.025,
     },
     goalRow: {
         flexDirection: 'row',
@@ -34,10 +39,9 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     goalAmount: {
-        fontSize: width * 0.035, // Responsive font size
+        fontSize: width * 0.035,
         fontWeight: 'bold',
         color: '#FFFFFF',
-        fontFamily: 'ProximaNova-Bold'
     },
     goalCenter: {
         flexDirection: 'row',
@@ -45,21 +49,20 @@ const styles = StyleSheet.create({
         gap: 5
     },
     goalText: {
-        fontSize: width * 0.035, // Responsive font size
+        fontSize: width * 0.035,
         color: '#FFFFFF',
-        fontFamily: 'ProximaNova-Regular'
     },
     progressContainer: {
-        marginTop: height * 0.012 // Responsive margin
+        marginTop: height * 0.012,
     },
     progressBarBackground: {
-        height: height * 0.01, // Responsive height
+        height: height * 0.01,
         backgroundColor: 'rgba(255, 255, 255, 0.4)',
         borderRadius: 4,
         overflow: 'hidden'
     },
     progressBar: {
-        height: height * 0.01, // Responsive height
+        height: height * 0.01,
         backgroundColor: 'rgba(255, 255, 255, 0.4)',
         borderRadius: 4,
         overflow: 'hidden',
@@ -67,7 +70,6 @@ const styles = StyleSheet.create({
     },
     progressFill: {
         height: '100%',
-        width: '40%',
         backgroundColor: '#3B9781',
         borderRadius: 4,
         zIndex: 3
@@ -75,7 +77,6 @@ const styles = StyleSheet.create({
     whiteProgressFill: {
         position: 'absolute',
         height: '100%',
-        width: '55%',
         backgroundColor: '#FFFFFF',
         borderRadius: 4,
         zIndex: 1

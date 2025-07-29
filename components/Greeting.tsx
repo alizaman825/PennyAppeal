@@ -2,16 +2,18 @@ import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
-export const Greeting = () => (
+export const Greeting = ({ userName }: { userName: string }) => (
   <View style={styles.greetingContainer}>
-    <Image 
-      source={require('../assets/images/logo.png')} 
-      style={styles.logo}
-      resizeMode="contain"
-    />
+    <View style={styles.logoContainer}>
+      <Image 
+        source={require('../assets/images/logo.png')} 
+        style={styles.logo}
+        resizeMode="contain"
+      />
+    </View>
     <View style={styles.headerRight}>
       <Text style={styles.greetingText}>
-        <Text style={styles.greetingBold}>Salam,</Text> Ahmed
+        <Text style={styles.greetingBold}>Salam,</Text> {userName}
       </Text>
       <Image 
         source={require('../assets/images/ic_outline-search.png')} 
@@ -25,33 +27,36 @@ export const Greeting = () => (
 const styles = StyleSheet.create({
     greetingContainer: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
+        justifyContent: 'flex-start',
         alignItems: 'center',
-        paddingTop: 5, // Move up to notch area
+        padding: 0,
+    },
+    logoContainer: {
+        flex: 1,
+        justifyContent: 'flex-start',
+        alignItems: 'flex-start',
+        padding: 0,
     },
     logo: {
-        width: width * 0.45, // Smaller than 0.6 (was 4x, now ~3x)
-        height: width * 0.45,
-        maxWidth: 210, // Smaller than 280
-        maxHeight: 210
+        width: width * 0.5,
+        height: height * 0.11,
+        marginLeft: -(width * 0.12),
     },
     headerRight: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 15
+        justifyContent: 'flex-start',
+        gap: 15,
     },
     greetingText: {
-        fontSize: width * 0.06, // Responsive font size
+        fontSize: width * 0.04,
         color: '#FFFFFF',
-        fontFamily: 'ProximaNova-Regular'
     },
     greetingBold: {
         fontWeight: 'bold',
-        fontFamily: 'ProximaNova-Bold'
     },
     searchIcon: {
-        width: width * 0.06, // Responsive icon size
+        width: width * 0.06,
         height: width * 0.06,
-        tintColor: '#FFFFFF'
-    }
+    },
 }); 
