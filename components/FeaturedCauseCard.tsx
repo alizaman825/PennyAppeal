@@ -40,17 +40,18 @@ const FeaturedCauseCard = ({ image, title }: CauseFeatureCardProps) => (
 const styles = StyleSheet.create({
   cardContainer: {
     backgroundColor: 'white',
-    marginBottom: hp('0.31%'),
     width: wp('38.64%'),
-    height: hp('21.44%'),
-    marginRight: wp('3.41%'),
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    borderRadius: wp('5.68%'),
-    overflow: "hidden",
+    height: hp('20%'),
+    marginBottom: hp('0.71%'),
+    shadowColor: "#a3a3a3",
+    shadowOffset: {
+      width: 0,
+      height: 9,
+    },
+    shadowOpacity:  0.22,
+    shadowRadius: 9.22,
+    elevation: 12,
+    borderRadius: wp('6.82%'),
   },
   
   imageContainer: {
@@ -64,6 +65,7 @@ const styles = StyleSheet.create({
     width: "100%",
     height: hp('17.26%'),
     borderBottomRightRadius: wp('8.05%'),
+    borderRadius: wp('5.68%'),
   },
   
   causeOverlay: {
@@ -72,7 +74,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    top: hp('12.5%'),
+    top: hp('11.9%'),
     height: hp('7.68%'),
   },
   
@@ -86,6 +88,7 @@ const styles = StyleSheet.create({
     fontSize: RFValue(12, hp('100%')),
     fontFamily: 'ProximaNovaRegular',
     fontWeight: '600',
+    width: wp('30%'),
   },
   
   titleHeight: {

@@ -22,7 +22,6 @@ export interface CampaignCardData {
   title: string;
   image: any;
   donors: string;
-  width?: number;
 }
 
 export interface FeaturedCauseCardData {
@@ -33,7 +32,6 @@ export interface FeaturedCauseCardData {
 export interface EventData {
   title: string;
   image: any;
-  donors: string;
 }
 
 export const FEATURE_CARDS: FeatureCardData[] = [
@@ -103,60 +101,32 @@ export const EMERGENCY_CAMPAIGNS: CampaignCardData[] = [
   }
 ];
 
-export const FEATURED_CAMPAIGNS: CampaignCardData[] = [
-  {
-    title: "Education Fund",
-    image: require('@/assets/images/background.png'),
-    donors: "420 Donors",
-    width: 0.4
-  },
-  {
-    title: "Medical Aid",
-    image: require('@/assets/images/background.png'),
-    donors: "350 Donors",
-    width: 0.4
-  },
-  {
-    title: "Medical Aid",
-    image: require('@/assets/images/background.png'),
-    donors: "350 Donors",
-    width: 0.4
-  }
-];
-
 export const FEATURED_CAUSES: FeaturedCauseCardData[] = [
   {
     title: "Winter Relief For Yemen, Libya, Palestine",
-    image: require('@/assets/images/pakistan-flood.png')
+    image: require('@/assets/images/cause1.png')
   },
   {
     title: "Emergency Food Aid for Gaza Children",
-    image: require('@/assets/images/pakistan-flood.png')
+    image: require('@/assets/images/cause2.png')
   },
   {
     title: "Clean Water Project for Bangladesh",
-    image: require('@/assets/images/pakistan-flood.png')
+    image: require('@/assets/images/cause1.png')
   },
   {
     title: "Medical Relief for Syria",
-    image: require('@/assets/images/pakistan-flood.png')
+    image: require('@/assets/images/cause2.png')
   }
 ];
 
 export const EVENTS: EventData[] = [
   {
-    title: "Help Gaza Children",
+    title: "Sh. Assim Al Hakeem Tour - Feb 17th - Edmonton",
     image: require('@/assets/images/event1.png'),
-    donors: "320 Donors"
   },
   {
-    title: "Help Gaza Children",
+    title: "Sh. Assim Al Hakeem Tour - Feb 17th - Edmonton",
     image: require('@/assets/images/event1.png'),
-    donors: "320 Donors"
-  },
-  {
-    title: "Help Gaza Children",
-    image: require('@/assets/images/event1.png'),
-    donors: "320 Donors"
   }
 ]; 

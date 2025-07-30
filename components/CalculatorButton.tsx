@@ -1,4 +1,4 @@
-import { Dimensions, Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Image, StyleSheet, Text, View } from 'react-native';
 
 const { width, height } = Dimensions.get('window');
 
@@ -46,17 +46,14 @@ const styles = StyleSheet.create({
         borderRadius: 11,
         backgroundColor: '#FFFFFF',
         borderWidth: 0,
-        ...Platform.select({
-            ios: {
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.1,
-                shadowRadius: 10,
-            },
-            android: {
-                elevation: 3,
-            },
-        }),
+        shadowColor: "#a3a3a3",
+        shadowOffset: {
+          width: 0,
+          height: 9,
+        },
+        shadowOpacity:  0.22,
+        shadowRadius: 9.22,
+        elevation: 12
     },
     calculatorIcon: {
         marginBottom: height * 0.012 // Responsive margin

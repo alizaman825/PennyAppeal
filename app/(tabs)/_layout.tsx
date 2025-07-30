@@ -1,7 +1,6 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { Platform } from 'react-native';
+import { Image, Platform } from 'react-native';
 
 import { HapticTab } from '@/components/HapticTab';
 import TabBarBackground from '@/components/ui/TabBarBackground';
@@ -31,8 +30,9 @@ export default function TabLayout() {
             elevation: 10,
             borderTopLeftRadius: 16,
             borderTopRightRadius: 16,
-            paddingHorizontal: 20, // Reduced for better distribution of 5 tabs
+            paddingHorizontal: 16,
             paddingVertical: 16,
+            height: 80,
           },
           default: {
             backgroundColor: '#FFFFFF',
@@ -40,8 +40,9 @@ export default function TabLayout() {
             elevation: 10,
             borderTopLeftRadius: 16,
             borderTopRightRadius: 16,
-            paddingHorizontal: 20, // Reduced for better distribution of 5 tabs
+            paddingHorizontal: 32,
             paddingVertical: 16,
+            height: 80,
           },
         }),
       }}>
@@ -50,10 +51,13 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons 
-              name="home" 
-              size={24} 
-              color={focused ? Colors.primary : '#3B3F49'} 
+            <Image 
+              source={require('@/assets/images/home.png')} 
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? Colors.primary : '#8C9099'
+              }}
             />
           ),
         }}
@@ -63,10 +67,13 @@ export default function TabLayout() {
         options={{
           title: 'Auto Donate',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons 
-              name="refresh" 
-              size={24} 
-              color={focused ? Colors.primary : '#3B3F49'} 
+            <Image 
+              source={require('@/assets/images/auto-donate.png')} 
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? Colors.primary : '#8C9099'
+              }}
             />
           ),
         }}
@@ -76,10 +83,13 @@ export default function TabLayout() {
         options={{
           title: 'Round up',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons 
-              name="card" 
-              size={24} 
-              color={focused ? Colors.primary : '#3B3F49'} 
+            <Image 
+              source={require('@/assets/images/round-up.png')} 
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? Colors.primary : '#8C9099'
+              }}
             />
           ),
         }}
@@ -89,10 +99,13 @@ export default function TabLayout() {
         options={{
           title: 'Portfolio',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons 
-              name="pie-chart" 
-              size={24} 
-              color={focused ? Colors.primary : '#3B3F49'} 
+            <Image 
+              source={require('@/assets/images/portfolio.png')} 
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? Colors.primary : '#8C9099'
+              }}
             />
           ),
         }}
@@ -102,10 +115,13 @@ export default function TabLayout() {
         options={{
           title: 'Profile',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons 
-              name="person" 
-              size={24} 
-              color={focused ? Colors.primary : '#3B3F49'} 
+            <Image 
+              source={require('@/assets/images/profile.png')} 
+              style={{
+                width: 24,
+                height: 24,
+                tintColor: focused ? Colors.primary : '#8C9099'
+              }}
             />
           ),
         }}
@@ -113,7 +129,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="explore"
         options={{
-          href: null, // This hides the tab from the tab bar
+          href: null,
         }}
       />
     </Tabs>

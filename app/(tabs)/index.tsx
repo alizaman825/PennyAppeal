@@ -1,6 +1,7 @@
 import { CalculatorButton } from '@/components/CalculatorButton';
 import CampaignCard from '@/components/CampaignCard';
 import { DonationGoal } from '@/components/DonationGoal';
+import EventCard from '@/components/EventCard';
 import { FAQSection } from '@/components/FAQSection';
 import { FeatureCard } from '@/components/FeatureCard';
 import FeaturedCauseCard from '@/components/FeaturedCauseCard';
@@ -115,11 +116,10 @@ export default function HomeScreen() {
                             contentContainerStyle={styles.campaignsRow}
                         >
                             {EVENTS.map((event, index) => (
-                                <CampaignCard 
+                                <EventCard 
                                     key={index}
                                     title={event.title}
                                     image={event.image}
-                                    donors={event.donors}
                                 />
                             ))}
                         </ScrollView>
@@ -130,7 +130,7 @@ export default function HomeScreen() {
                     </View>
 
                     <View style={styles.volunteerSection}>
-                        <Text style={styles.volunteerText}>Become a Volunteer</Text>
+                        <Text style={styles.volunteerText}>Volunteer with us</Text>
                     </View>
                 </View>
             </ScrollView>
@@ -192,13 +192,12 @@ const styles = StyleSheet.create({
         backgroundColor: 'transparent',
     },
     emergencySection: {
-        marginTop: 24,
     },
     eventsSection: {
         marginTop: 24,
     },
     faqSection: {
-        marginTop: 24,
+        marginTop: 16,
     },
     featuredSection: {
         marginTop: 24,
@@ -209,14 +208,14 @@ const styles = StyleSheet.create({
     },
     volunteerSection: {
         alignItems: 'center',
-        marginTop: 24,
-        paddingVertical: 20,
-        marginBottom: 100,
+        paddingVertical: 5,
+        marginBottom: 80,
     },
     volunteerText: {
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: '600',
         color: '#EF7D00',
         fontFamily: 'ProximaNova-Bold',
+        marginBottom: 10,
     },
 });

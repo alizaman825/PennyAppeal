@@ -1,4 +1,4 @@
-const tintColor = '#FF6B35';
+const tintColor = '#EF7D00';
 
 export const Colors = {
   text: '#11181C',
@@ -7,7 +7,7 @@ export const Colors = {
   icon: '#687076',
   tabIconDefault: '#687076',
   tabIconSelected: tintColor,
-  primary: '#FF6B35',
+  primary: '#EF7D00',
   secondary: '#4A7C59',
   cardBackground: '#FFFFFF',
   progressGreen: '#4A7C59',
