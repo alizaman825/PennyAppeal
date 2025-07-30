@@ -3,22 +3,23 @@ import CampaignCard from '@/components/CampaignCard';
 import { DonationGoal } from '@/components/DonationGoal';
 import { FAQSection } from '@/components/FAQSection';
 import { FeatureCard } from '@/components/FeatureCard';
+import FeaturedCauseCard from '@/components/FeaturedCauseCard';
 import { Greeting } from '@/components/Greeting';
 import {
-  CALCULATORS,
-  DONATION_GOAL,
-  EMERGENCY_CAMPAIGNS,
-  EVENTS,
-  FEATURED_CAMPAIGNS,
-  FEATURE_CARDS
+    CALCULATORS,
+    DONATION_GOAL,
+    EMERGENCY_CAMPAIGNS,
+    EVENTS,
+    FEATURED_CAUSES,
+    FEATURE_CARDS
 } from '@/constants/homeData';
 import {
-  Dimensions,
-  ImageBackground,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View
+    Dimensions,
+    ImageBackground,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -28,20 +29,16 @@ export default function HomeScreen() {
     return (
         <SafeAreaView style={styles.safeArea}>
             <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-                {/* Background Image Section */}
                 <ImageBackground
                     source={require('@/assets/images/background.png')}
                     style={styles.backgroundImage}
                     resizeMode="stretch"
                 >
                     <View style={styles.backgroundContent}>
-                        {/* Header Section with Greeting */}
                         <Greeting userName="Ahmed" />
                         
-                        {/* Donation Goal Section */}
                         <DonationGoal data={DONATION_GOAL} />
                         
-                        {/* Feature Cards Grid */}
                         <View style={styles.featureCardsGrid}>
                             {FEATURE_CARDS.map((card, index) => (
                                 <FeatureCard 
@@ -54,7 +51,6 @@ export default function HomeScreen() {
                             ))}
                         </View>
                         
-                        {/* Calculators Section */}
                         <View style={styles.calculatorsSection}>
                             <Text style={styles.calculatorsSectionTitle}>Calculators</Text>
                             <ScrollView 
@@ -75,9 +71,7 @@ export default function HomeScreen() {
                     </View>
                 </ImageBackground>
 
-                {/* White Background Sections */}
                 <View style={styles.whiteSections}>
-                    {/* Emergency Response Section */}
                     <View style={styles.emergencySection}>
                         <Text style={{...styles.sectionTitle, marginBottom: 13}}>Emergency Response</Text>
                         <ScrollView 
@@ -96,27 +90,23 @@ export default function HomeScreen() {
                         </ScrollView>
                     </View>
 
-                    {/* Featured Section */}
                     <View style={styles.featuredSection}>
-                        <Text style={styles.sectionTitle}>Featured</Text>
+                        <Text style={styles.sectionTitle}>Featured Causes</Text>
                         <ScrollView 
                             horizontal 
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={styles.campaignsRow}
                         >
-                            {FEATURED_CAMPAIGNS.map((campaign, index) => (
-                                <CampaignCard 
+                            {FEATURED_CAUSES.map((cause, index) => (
+                                <FeaturedCauseCard 
                                     key={index}
-                                    title={campaign.title}
-                                    image={campaign.image}
-                                    donors={campaign.donors}
-                                    width={campaign.width ? width * campaign.width : undefined}
+                                    title={cause.title}
+                                    image={cause.image}
                                 />
                             ))}
                         </ScrollView>
                     </View>
 
-                    {/* Events Section */}
                     <View style={styles.eventsSection}>
                         <Text style={styles.sectionTitle}>Events</Text>
                         <ScrollView 
@@ -135,12 +125,10 @@ export default function HomeScreen() {
                         </ScrollView>
                     </View>
 
-                    {/* FAQ Section */}
                     <View style={styles.faqSection}>
                         <FAQSection />
                     </View>
 
-                    {/* Volunteer Section */}
                     <View style={styles.volunteerSection}>
                         <Text style={styles.volunteerText}>Become a Volunteer</Text>
                     </View>
@@ -198,12 +186,13 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         gap: 15,
-        paddingBottom:10
+        paddingBottom: 10
     },
     calculatorsScrollView: {
         backgroundColor: 'transparent',
     },
     emergencySection: {
+        marginTop: 24,
     },
     eventsSection: {
         marginTop: 24,

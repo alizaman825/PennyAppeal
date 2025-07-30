@@ -25,13 +25,17 @@ export interface CampaignCardData {
   width?: number;
 }
 
+export interface FeaturedCauseCardData {
+  title: string;
+  image: any;
+}
+
 export interface EventData {
   title: string;
   image: any;
   donors: string;
 }
 
-// Feature Cards Data
 export const FEATURE_CARDS: FeatureCardData[] = [
   {
     title: "Round up",
@@ -59,7 +63,6 @@ export const FEATURE_CARDS: FeatureCardData[] = [
   }
 ];
 
-// Donation Goal Data
 export const DONATION_GOAL: DonationGoalData = {
   currentAmount: 450,
   goalAmount: 1000,
@@ -68,7 +71,6 @@ export const DONATION_GOAL: DonationGoalData = {
   secondaryProgressPercentage: 55
 };
 
-// Calculator Data
 export const CALCULATORS: CalculatorData[] = [
   {
     title: "Zakat",
@@ -88,21 +90,19 @@ export const CALCULATORS: CalculatorData[] = [
   }
 ];
 
-// Emergency Response Campaigns
 export const EMERGENCY_CAMPAIGNS: CampaignCardData[] = [
   {
     title: "Donate for Pakistan Flood",
-    image: require('@/assets/images/pakistan-flood.png'),
+    image: require('@/assets/images/emer1.png'),
     donors: "250 Donors"
   },
   {
-    title: "Yemen Crisis Relief",
-    image: require('@/assets/images/background.png'),
-    donors: "180 Donors"
+    title: "Donate for Pakistan Flood",
+    image: require('@/assets/images/emer1.png'),
+    donors: "250 Donors"
   }
 ];
 
-// Featured Campaigns
 export const FEATURED_CAMPAIGNS: CampaignCardData[] = [
   {
     title: "Education Fund",
@@ -124,21 +124,39 @@ export const FEATURED_CAMPAIGNS: CampaignCardData[] = [
   }
 ];
 
-// Events Data
+export const FEATURED_CAUSES: FeaturedCauseCardData[] = [
+  {
+    title: "Winter Relief For Yemen, Libya, Palestine",
+    image: require('@/assets/images/pakistan-flood.png')
+  },
+  {
+    title: "Emergency Food Aid for Gaza Children",
+    image: require('@/assets/images/pakistan-flood.png')
+  },
+  {
+    title: "Clean Water Project for Bangladesh",
+    image: require('@/assets/images/pakistan-flood.png')
+  },
+  {
+    title: "Medical Relief for Syria",
+    image: require('@/assets/images/pakistan-flood.png')
+  }
+];
+
 export const EVENTS: EventData[] = [
   {
     title: "Help Gaza Children",
-    image: require('@/assets/images/background.png'),
+    image: require('@/assets/images/event1.png'),
     donors: "320 Donors"
   },
   {
     title: "Help Gaza Children",
-    image: require('@/assets/images/background.png'),
+    image: require('@/assets/images/event1.png'),
     donors: "320 Donors"
   },
   {
     title: "Help Gaza Children",
-    image: require('@/assets/images/background.png'),
+    image: require('@/assets/images/event1.png'),
     donors: "320 Donors"
   }
 ]; 

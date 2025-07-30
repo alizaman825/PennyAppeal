@@ -29,19 +29,19 @@ export const FeatureCard = ({ title, description, iconName, color = "#FF6B35", l
     return (
         <View style={styles.featureCard}>
             <View style={styles.cardBackground}>
-                <View style={styles.featureCardContent}>
-                    <View style={styles.featureCardText}>
-                        <Text style={styles.featureCardTitle}>{title}</Text>
-                        <Text style={styles.featureCardDescription}>{description}</Text>
-                        {lastDonation && (
-                            <Text style={styles.featureCardDescriptionLastDonation}>{lastDonation}</Text>
-                        )}
-                    </View>
+                <View style={styles.headerRow}>
+                    <Text style={styles.featureCardTitle}>{title}</Text>
                     <Image 
                         source={getIconSource(iconName)} 
                         style={styles.icon}
                         resizeMode="contain"
                     />
+                </View>
+                <View style={styles.descriptionContainer}>
+                    <Text style={styles.featureCardDescription}>{description}</Text>
+                    {lastDonation && (
+                        <Text style={styles.featureCardDescriptionLastDonation}>{lastDonation}</Text>
+                    )}
                 </View>
             </View>
         </View>
@@ -71,41 +71,38 @@ const styles = StyleSheet.create({
         minHeight: height * 0.08,
         backgroundColor: '#FFFFFF',
     },
-    featureCardContent: {
+    headerRow: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'flex-start',
-        flex: 1,
+        alignItems: 'center',
+        marginBottom: 12,
     },
-    featureCardText: {
-        flex: 1,
-        justifyContent: 'space-between',
+    descriptionContainer: {
+        marginTop: 'auto',
     },
     featureCardTitle: {
-        fontSize: width * 0.04,
+        fontSize: width * 0.035,
         fontWeight: 'bold',
         color: 'rgba(0, 0, 0, 0.8)',
-        marginBottom: 8,
+        flex: 1,
         flexWrap: 'wrap',
     },
     featureCardDescription: {
-        fontSize: width * 0.035,
+        fontSize: width * 0.03,
         color: 'rgba(0, 0, 0, 0.5)',
-        lineHeight: width * 0.045,
-        marginTop: 'auto',
+        lineHeight: width * 0.04,
         flexWrap: 'wrap',
+        marginBottom: 4,
     },
     featureCardDescriptionLastDonation: {
-        fontSize: width * 0.035,
+        fontSize: width * 0.03,
         color: 'rgba(0, 0, 0, 0.5)',
-        lineHeight: width * 0.045,
+        lineHeight: width * 0.04,
         flexWrap: 'wrap',
     },
     icon: {
-        width: width * 0.07,
-        height: width * 0.063,
-        maxWidth: 32,
-        maxHeight: 28,
-        alignSelf: 'flex-start',
+        width: width * 0.06,
+        height: width * 0.055,
+        maxWidth: 28,
+        maxHeight: 24,
     }
 }); 

@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
         gap: 15,
     },
     greetingText: {
-        fontSize: width * 0.04,
+        fontSize: 24,
         color: '#FFFFFF',
     },
     greetingBold: {

@@ -1,113 +1,118 @@
-import React from 'react';
-import { Dimensions, Image, Platform, StyleSheet, Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-
-const { width, height } = Dimensions.get('window');
+import React from "react";
+import { Image, ImageBackground, StyleSheet, Text, View } from "react-native";
+import {
+  heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
+} from 'react-native-responsive-screen';
 
 interface CampaignCardProps {
-  title: string;
-  image: any; // Can be require() or { uri: string }
-  donors?: string;
-  onPress?: () => void;
-  width?: number; // Custom width prop
-  showDonors?: boolean; // Control whether to show donor count
+    image: any;
+    title: string;
+    donors: string;
 }
 
-const CampaignCard = ({ 
-  title, 
-  image, 
-  donors = "250 Donors",
-  width: customWidth,
-  showDonors = true
-}: CampaignCardProps) => {
-  return (
-    <View style={[styles.cardContainer, ...(customWidth ? [{ width: customWidth }] : [])]}>
-      {/* ImageBackground with top and bottom right rounded corners */}
+const CampaignCard =({ image, title, donors }: CampaignCardProps) => (
+  <View style={styles.cardContainer}>
+    <View style={styles.imageContainer}>
       <Image
         source={image}
-        style={styles.imageStyle}
-        // imageStyle={styles.imageStyle}
+        resizeMode="cover"
+        style={styles.emergencyImage}
       />
-        {/* White info box with bottom rounded corners */}
-        <View style={styles.infoContainer}>
-          <Text style={styles.title}>{title}</Text>
-          {showDonors && (
-            <View style={styles.donorRow}>
-              <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-                <Path
-                  fill="#444"
-                  d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
-                />
-              </Svg>
-              <Text style={styles.donorText}>{donors}</Text>
-            </View>
-          )}
+      <ImageBackground
+        source={require("@/assets/images/union.png")}
+        resizeMode="stretch"
+        style={styles.emergencyOverlay}
+      >
+        <View style={styles.contentContainer}>
+          <Text style={styles.title}>
+            {title}
+          </Text>
+          <View style={styles.donorInfo}>
+            <Image 
+              source={require("@/assets/images/peopleion.png")} 
+              style={styles.peopleIcon}
+            />
+            <Text style={styles.donorText}>
+              {donors} Donors
+            </Text>
+          </View>
         </View>
+      </ImageBackground>
     </View>
-  );
-};
+  </View>
+);
 
 const styles = StyleSheet.create({
   cardContainer: {
-    width: width * 0.8,
-    alignSelf: 'center',
-    marginBottom: 16, // Add space for shadow
     backgroundColor: 'white',
-    borderRadius: 25,
-    height: height * 0.3, // Responsive height (30% of screen)
-    minHeight: 220,
-    maxHeight: 280,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.1,
-        shadowRadius: 6,
-      },
-      android: {
-        elevation: 6,
-      },
-    }),
+    borderRadius: wp('4.55%'),
+    marginBottom: hp('0.31%'),
+    width: wp('73.64%'),
+    height: hp('25.1%'),
+    marginRight: wp('1%'),
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
-  imageBackground: {
-    width: '100%',
-    height: 10,
-    justifyContent: 'flex-end',
-    borderTopRightRadius: 25,
+  
+  imageContainer: {
+    width: "100%",
+    height: hp('15.69%'),
+    borderTopLeftRadius: wp('4.55%'),
+    borderTopRightRadius: wp('4.55%'),
+    borderBottomRightRadius: wp('22.73%'),
   },
-  imageStyle: {
-    borderBottomRightRadius: 80,
-    width: '100%',
-    borderTopLeftRadius: 25,
-    borderTopRightRadius: 25,
+  
+  emergencyImage: {
+    width: "100%",
+    height: hp('19.04%'),
+    borderBottomRightRadius: wp('12.18%'),
   },
-  infoContainer: {
-    backgroundColor: 'white',
-    padding: width * 0.04, // Responsive padding
-    borderBottomLeftRadius: 25,
-    borderBottomRightRadius: 25,
-    borderTopLeftRadius: 25,
-    height: height * 0.11, // Responsive height (12% of screen)
-    justifyContent: 'center',
-    position: 'absolute',
+  
+  emergencyOverlay: {
+    width: "100%",
+    position: "absolute",
     bottom: 0,
-    width: '100%',
+    left: 0,
+    right: 0,
+    top: hp('13.81%'),
+    height: hp('7.85%'),
+  },
+  
+  contentContainer: {
+    marginTop: hp('4.18%'),
+    paddingHorizontal: wp('4.55%'),
+    flex: 1,
   },
   
   title: {
-    fontSize: width * 0.045, // Responsive font size
+    color: '#3B3F49',
+    fontSize: 16,
+    fontFamily: 'ProximaNovaRegular',
     fontWeight: '600',
-    color: '#222',
-    marginBottom: 8,
+    marginBottom: hp('0.84%'),
   },
-  donorRow: {
+  
+  donorInfo: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: wp('1.14%'),
   },
+  
+  peopleIcon: {
+    width: wp('4.55%'),
+    height: wp('4.55%'),
+    tintColor: '#5A606D',
+  },
+  
   donorText: {
-    marginLeft: 8,
-    fontSize: width * 0.035, // Responsive font size
-    color: '#444',
+    color: '#5A606D',
+    fontSize: 14,
+    fontFamily: 'ProximaNovaRegular',
+    fontWeight: '600',
   },
 });
 
